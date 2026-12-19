@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+
+const projects = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title="Research" description="Giselle Yinjie Yao’s research on infant curiosity, caregiver speech, and facial expressions during play.">
+  <section id="research" aria-labelledby="research-title">
+    <h1 id="research-title">Research</h1>
+    <div class="projects">
+      {projects.map(project => <ResearchCard project={project} />)}
+    </div>
+  </section>
+</Layout>

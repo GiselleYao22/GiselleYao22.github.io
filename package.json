@@ -1,0 +1,17 @@
+{
+  "name": "giselle-yao",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^6.4.8",
+    "typescript": "^5.9.3"
+  }
+}

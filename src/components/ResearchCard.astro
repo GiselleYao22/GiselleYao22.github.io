@@ -1,0 +1,19 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'research'>;
+}
+const { project } = Astro.props;
+const { status, title, question, summary } = project.data;
+const { Content } = await render(project);
+---
+<article>
+  <p class="status">{status}</p>
+  <h2>{title}</h2>
+  <p class="question">{question}</p>
+  <details open>
+    <summary>{summary}</summary>
+    <Content />
+  </details>
+</article>
