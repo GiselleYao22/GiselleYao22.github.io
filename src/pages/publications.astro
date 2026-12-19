@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const scholar = 'https://scholar.google.com/citations?user=Y3LY_m8AAAAJ&hl=en';
+const publications = [
+  {
+    year: 2025,
+    type: 'Preprint',
+    title: 'Characterizing the frequency and content of speech from other children in daylong recordings of infants’ input',
+    authors: ['F. Bulgarelli', 'M. Samimifar', 'G. Y. Yao'],
+    venue: 'PsyArXiv',
+    url: 'https://doi.org/10.31234/osf.io/za92j_v2',
+  },
+  {
+    year: 2023,
+    type: 'Master’s thesis',
+    title: 'Development of Chopstick Use by Chinese Children',
+    authors: ['G. Y. Yao'],
+    venue: 'Tulane University',
+  },
+  {
+    year: 2020,
+    type: 'Conference paper',
+    title: 'Differential Effect of Blocked and Interleaved Study on Category Learning by Classification and Inference',
+    authors: ['G. Y. Yao', 'S. W. Deng'],
+    venue: 'Proceedings of the 42nd Annual Meeting of the Cognitive Science Society',
+    url: 'https://escholarship.org/uc/item/4jt9z4r0',
+  },
+  {
+    year: 2018,
+    type: 'Poster',
+    title: 'Who sees a flanker? Individual differences in cognitive control',
+    authors: ['G. Y. Yao', 'S. W. Deng'],
+    venue: '40th Annual Meeting of the Cognitive Science Society',
+    url: 'https://escholarship.org/uc/item/6nz481hg',
+  },
+];
+---
+<Layout title="Publications" description="Explore Giselle Yinjie Yao’s work on infant language input, children’s tool use, category learning, and cognitive control.">
+  <section aria-labelledby="publications">
+    <div class="heading">
+      <h1 id="publications">Publications</h1>
+      <a href={scholar}>Google Scholar <span aria-hidden="true">↗</span></a>
+    </div>
+    <ol>
+      {publications.map(({ year, type, title, authors, venue, url }, i) => (
+        <li style={`--delay: ${i * 80}ms`}>
+          <div class="meta"><time>{year}</time>{type}</div>
+          <div>
+            <h2>{url ? <a href={url}>{title} <span aria-hidden="true">↗</span></a> : title}</h2>
+            <p>{authors.map((author, index) => (
+              <>{index > 0 && ', '}{author === 'G. Y. Yao' ? <strong>{author}</strong> : author}</>
+            ))}</p>
+            <p class="venue">{venue}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Layout>
+<style>
+  section { padding-block: clamp(2rem, 5vw, 4rem); }
+  .heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+  h1, ol, p { margin: 0; }
+  ol { padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 22% 1fr; border-top: 1px solid var(--line); padding-block: 2rem; gap: 1rem; }
+  .meta, .venue { color: var(--muted); font-size: .95rem; }
+  time { display: block; color: var(--accent); font: 2rem Georgia, serif; }
+  h2 { margin: 0 0 .65rem; font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.17; text-wrap: pretty; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a:hover { color: var(--accent); text-decoration: underline 1px; }
+  span { display: inline-block; font: .8em system-ui; color: var(--accent); }
+  @media (max-width: 44rem) {
+    li { grid-template-columns: 1fr; padding-block: 1.5rem; }
+    .meta { display: flex; align-items: center; gap: .8rem; }
+    time { font-size: 1.55rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    li { animation: reveal .5s ease-out var(--delay) backwards; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(10px); } }
+    span { transition: transform .25s; }
+    a:hover span { transform: translate(3px,-3px); }
+  }
+</style>
