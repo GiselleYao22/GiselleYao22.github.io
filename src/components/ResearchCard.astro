@@ -9,6 +9,16 @@ const { status, title, question, summary } = project.data;
 const { Content } = await render(project);
 ---
 <article>
+  <svg class="motif" width="84" height="48" viewBox="0 0 84 48" aria-hidden="true">
+    <circle cx="56" cy="22" r="20" fill={project.id === "curiosity" ? "#f8dc93" : "#ffc4a2"} />
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      {project.id === "curiosity" ? (
+        <path d="M5 25Q30-7 56 25Q30 57 5 25ZM22 25a8 8 0 1 0 16 0a8 8 0 1 0-16 0M62 12l5-6M66 21h10"/>
+      ) : (
+        <path d="M4 24h5m5-8v16m6-24v32m6-24v16m6-11v6M48 17v3m14-3v3M47 27q8 10 16 0"/>
+      )}
+    </g>
+  </svg>
   <p class="status">{status}</p>
   <h2>{title}</h2>
   <p class="question">{question}</p>

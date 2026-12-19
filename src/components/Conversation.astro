@@ -1,0 +1,81 @@
+<svg class="conversation" viewBox="0 0 500 460" aria-hidden="true">
+  <defs>
+    <pattern id="petals" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <rect width="32" height="32" fill="#28705c"/>
+      <path d="M8 18Q0 5 14 7Q18 14 8 18" fill="#76aa90"/>
+    </pattern>
+    <path id="spark" d="M0-18Q2 0 15 0Q1 2 0 18Q-2 1-15 0Q-1-2 0-18"/>
+  </defs>
+  <path fill="#dbece0" d="M40 264C39 156 160 34 299 43S502 207 450 326C392 456 34 450 40 264"/>
+  <g class="sky">
+    <circle cx="372" cy="101" r="47" fill="#f7d67d"/>
+    <use href="#spark" x="290" y="62" fill="#e38b62"/>
+    <use href="#spark" x="453" y="172" fill="#36765f"/>
+    <use href="#spark" x="44" y="204" fill="#e1a636"/>
+    <circle cx="72" cy="80" r="6" fill="#e48b64"/>
+    <circle cx="426" cy="48" r="4" fill="#448368"/>
+  </g>
+  <!-- Caregiver -->
+  <g fill="#193f39">
+    <circle cx="105" cy="109" r="50"/>
+    <path d="M48 343C16 276 97 237 86 178C68 53 247 39 260 152L188 314Z"/>
+  </g>
+  <path fill="#eeaa80" d="M126 273Q164 240 158 195L177 135L248 135Q245 171 260 190Q266 198 250 201Q234 255 191 232L187 294Z"/>
+  <path fill="#193f39" d="M123 204L101 141Q179 22 254 132Q234 152 200 145Q192 178 163 189Z"/>
+  <circle cx="161" cy="191" r="17" fill="#eeaa80"/>
+  <circle cx="159" cy="207" r="7" fill="#ffe496"/>
+  <circle cx="206" cy="198" r="12" fill="#e88366"/>
+  <g stroke="#193f39" stroke-width="3.5" stroke-linecap="round" fill="none">
+    <path d="M218 166q7-3 13 3M223 213q7 9 19 2"/>
+    <path d="M68 111q2-28 32-36M86 107q6-19 23-21M107 159q11-41 56-49" stroke="#467367"/>
+  </g>
+  <ellipse class="eye" cx="230" cy="182" rx="4" ry="6" fill="#193f39"/>
+  <path id="shirt" fill="url(#petals)" d="M37 360Q49 265 139 251Q160 284 190 265Q239 286 264 406Q109 436 37 360"/>
+  <!-- Infant -->
+  <path fill="#f6bd94" d="M389 328Q374 313 393 286C437 207 320 179 310 252Q294 254 305 265Q311 303 348 301L344 330Z"/>
+  <circle cx="392" cy="266" r="12" fill="#f6bd94"/>
+  <circle cx="357" cy="269" r="11" fill="#ed9070"/>
+  <ellipse class="eye" cx="329" cy="249" rx="4" ry="6" fill="#193f39"/>
+  <path d="M318 277q13 2 18-10M348 216q-21-15-5-24q13-4 10 9q-2 7-8 2M351 215q3-17 16-18" fill="none" stroke="#193f39" stroke-width="4" stroke-linecap="round"/>
+  <path fill="#ef956d" d="M274 409Q286 340 344 309Q360 324 385 306Q429 325 449 365Q394 413 274 409"/>
+  <path d="M311 348q43 32 98-21M294 375q70 34 136-29" stroke="#ffcf9c" stroke-width="9" fill="none"/>
+  <g class="voices" fill="none" stroke-linecap="round" stroke-width="4">
+    <path pathLength="1" d="M271 173Q296 136 308 160T342 149" stroke="#39856a"/>
+    <path pathLength="1" d="M270 209q22-34 51-29" stroke="#e3855f"/>
+    <path pathLength="1" d="M294 235q-18 19-45 16" stroke="#c88c23"/>
+  </g>
+  <g class="sky">
+    <use href="#spark" x="258" y="315" fill="#de9f2d"/>
+    <circle cx="279" cy="286" r="5" fill="#418467"/>
+    <circle cx="364" cy="159" r="5" fill="#418467"/>
+  </g>
+</svg>
+<style>
+  svg { width: 100%; display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sky { translate: var(--x,0px) var(--y,0px); transition: translate .45s ease-out; }
+    .voices path { stroke-dasharray: 1; animation: speak .65s .35s backwards; }
+    .voices path:nth-child(2) { animation-delay: .5s; }
+    .voices path:last-child { animation-delay: .75s; }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 4s; }
+    .eye:last-of-type { animation-delay: .55s; }
+    svg:hover .voices { animation: bob 1.6s ease-in-out 2; }
+    @keyframes blink { 48%,52% { transform: scaleY(1); } 50% { transform: scaleY(.08); } }
+    @keyframes speak { from { stroke-dashoffset: 1; } }
+    @keyframes bob { 50% { transform: translateY(-7px); } }
+  }
+</style>
+<script>
+  const scene = document.querySelector<SVGSVGElement>('.conversation');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  scene?.addEventListener('pointermove', event => {
+    if (!motion.matches || event.pointerType !== 'mouse') return;
+    const rect = scene.getBoundingClientRect();
+    scene.style.setProperty('--x', ((event.clientX - rect.left) / rect.width - .5) * 30 + 'px');
+    scene.style.setProperty('--y', ((event.clientY - rect.top) / rect.height - .5) * 30 + 'px');
+  });
+  scene?.addEventListener('pointerleave', () => {
+    scene.style.removeProperty('--x');
+    scene.style.removeProperty('--y');
+  });
+</script>

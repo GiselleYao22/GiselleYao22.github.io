@@ -1,15 +1,19 @@
 ---
+import Conversation from "../components/Conversation.astro";
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout title="Home" description="Giselle Yinjie Yao studies how everyday interactions help infants learn and how infants shape those interactions.">
   <section class="hero" aria-labelledby="name">
-    <p class="affiliation">Cognitive Psychology PhD student · University at Buffalo</p>
-    <h1 id="name">Giselle Yinjie Yao</h1>
-    <p class="intro">I study how everyday interactions help infants learn and how infants, in turn, shape those interactions.</p>
-    <div class="actions">
-      <!-- Replace this note with <a href="cv.pdf" download>Download CV</a> after adding the public CV. -->
-      <span class="cv-note">CV coming soon</span>
-      <a class="button" href="/research/">View research</a>
+    <div class="copy">
+      <p class="affiliation">Cognitive Psychology PhD student · University at Buffalo</p>
+      <h1 id="name">Giselle Yinjie Yao</h1>
+      <p class="intro">I study how everyday interactions help infants learn and how infants, in turn, shape those interactions.</p>
+      <div class="actions">
+        <!-- Replace this note with <a href="cv.pdf" download>Download CV</a> after adding the public CV. -->
+        <span class="cv-note">CV coming soon</span>
+        <a class="button" href="/research/">View research</a>
+      </div>
     </div>
+    <Conversation />
   </section>
 </Layout>

@@ -35,7 +35,7 @@ article h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: .35rem 0 .8rem; }
 .button { display: inline-block; padding: .6rem 1rem; border-radius: .4rem; background: var(--accent); color: white; text-decoration: none; }
 .button:hover { background: var(--ink); }
 .cv-note { color: var(--muted); font-size: .9rem; }
-#research { padding-block: 2.5rem 4rem; border-top: 1px solid var(--line); }
+#research { padding-block: 2.5rem 4rem; }
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 article { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .6rem; background: #fff; }
 .question { margin: 0 0 1rem; }
@@ -52,12 +52,57 @@ body { min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; display: grid; align-content: center; }
 .links { display: flex; gap: 1.25rem; }
 nav a { text-decoration: none; padding-block: .5rem; }
-nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
-#research { border: 0; }
 #research h1 { margin-bottom: 2rem; }
 .skip { position: absolute; top: -5rem; background: white; padding: .75rem; }
 .skip:focus { top: 0; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-group(root) { animation-duration: 180ms; }
+}
+
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2rem; }
+.hero h1 { font-size: clamp(3rem, 6vw, 4.85rem); }
+.actions .button { order: -1; }
+.button::after, footer a::before { display: inline-block; }
+.button::after { content: '→'; margin-left: .7rem; }
+footer a::before { content: '✉'; margin-right: .5rem; }
+.links a { position: relative; }
+.links a::after {
+  content: ''; position: absolute; inset: auto 0 .3rem;
+  height: 2px; background: currentColor; scale: 0 1;
+}
+.links a:is(:hover, :focus-visible, [aria-current])::after { scale: 1; }
+.motif { display: block; color: var(--accent); margin-bottom: 1rem; }
+.status::before { content: ''; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; margin-right: .5rem; background: #438668; }
+.projects { align-items: start; }
+@media (max-width: 50rem) {
+  .hero { grid-template-columns: 1fr; padding-block: 2rem 1rem; gap: 1rem; }
+  .conversation { max-width: 23rem; justify-self: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  header { view-transition-name: header; }
+  footer { view-transition-name: footer; }
+  .links [aria-current]::after { view-transition-name: underline; }
+  .links a::after, .button::after, footer a::before, .motif, article { transition: transform .3s, scale .25s, box-shadow .3s; }
+  .button:hover::after { transform: translateX(4px); }
+  footer a:hover::before { transform: rotate(-14deg) translateY(-3px); }
+  .copy > *, .conversation, #research h1, article { animation: arrive .62s ease-out backwards; }
+  .copy h1, article { animation-delay: .12s; }
+  .intro, .conversation, article:nth-child(2) { animation-delay: .24s; }
+  .actions { animation-delay: .38s; }
+  .status::before { animation: pulse 1.6s ease-out 2; }
+  @keyframes arrive { from { opacity: 0; translate: 0 14px; } }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 5px #43866826; } }
+  @media (hover: hover) {
+    article:hover { transform: translateY(-4px); box-shadow: 0 12px 30px #193f3910; }
+    article:hover .motif { transform: rotate(-6deg) scale(1.08); }
+  }
+  @supports (interpolate-size: allow-keywords) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content {
+      height: 0; overflow: hidden;
+      transition: height .3s, content-visibility .3s allow-discrete;
+    }
+    details[open]::details-content { height: auto; }
+  }
 }
