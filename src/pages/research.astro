@@ -4,12 +4,63 @@ import Layout from '../layouts/Layout.astro';
 import ResearchCard from '../components/ResearchCard.astro';
 
 const projects = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const filters = ['All', 'Learning Science', 'UX Research', 'Data Analytics'];
 ---
-<Layout title="Research" description="Giselle Yinjie Yao’s research on infant curiosity, caregiver speech, and facial expressions during play.">
+<Layout title="Projects" description="Explore Giselle Yinjie Yao’s studies of learning, attention, human interaction, and language data.">
   <section id="research" aria-labelledby="research-title">
-    <h1 id="research-title">Research</h1>
+    <h1 id="research-title">Projects</h1>
+    <p class="intro">Try a learning design tool, explore a course dashboard, or read the research behind my work.</p>
+    <div class="controls" role="group" aria-label="Filter by relevant skill" hidden>
+      {filters.map((filter,i) => <button data-area={filter} aria-pressed={i===0}>{filter}</button>)}
+    </div>
+    <p class="count" aria-live="polite">Showing all {projects.length + 2} projects</p>
     <div class="projects">
+      {[
+        ['planner','Learning Science|UX Research','Practice planner','Build a lesson with grouped or mixed practice and compare the two sequences.','Try the planner'],
+        ['onboarding','Data Analytics|UX Research','Where do learners leave?','Explore a simulated course funnel and identify a step to investigate.','Explore the dashboard']
+      ].map(([slug,areas,title,summary,action]) => (
+        <article data-areas={areas} class="prototype">
+          <p class="status">Interactive prototype</p>
+          <h2>{title}</h2>
+          <p>{summary}</p>
+          <a class="button" href={`/research/${slug}/`}>{action}</a>
+        </article>
+      ))}
       {projects.map(project => <ResearchCard project={project} />)}
     </div>
   </section>
 </Layout>
+<style>
+  .prototype { background: #deeee4; height: 100%; display: flex; flex-direction: column; align-items: start; }
+  .prototype:nth-child(2) { background: #fff3d6; }
+  .prototype a { margin-top: auto; }
+  .count { color: var(--muted); font-size: .9rem; }
+</style>
+<script>
+  const controls = document.querySelector<HTMLElement>('.controls')!;
+  const filters = controls.querySelectorAll('button');
+  const cards = document.querySelectorAll<HTMLElement>('[data-areas]');
+  function filterProjects() {
+    const requested = new URLSearchParams(location.search).get('area');
+    const active = Array.from(filters).find(button => button.dataset.area === requested) ?? filters[0];
+    const area = active.dataset.area!;
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+    let count = 0;
+    cards.forEach(card => {
+      card.hidden = area !== 'All' && !card.dataset.areas?.split('|').includes(area);
+      if (!card.hidden) count++;
+    });
+    document.querySelector('.count')!.textContent = area === 'All' ? `Showing all ${count} projects` : `${count} projects relevant to ${area}`;
+  }
+  filters.forEach(button => button.onclick = () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const url = new URL(location.href);
+    if (button.dataset.area === 'All') url.searchParams.delete('area');
+    else url.searchParams.set('area', button.dataset.area!);
+    history.pushState(null,'',url);
+    filterProjects();
+  });
+  controls.hidden = false;
+  filterProjects();
+  window.addEventListener('popstate',filterProjects);
+</script>

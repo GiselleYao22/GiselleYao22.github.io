@@ -1,7 +1,8 @@
 ---
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/research/', label: 'Research' },
+  { href: '/research/', label: 'Projects' },
+  { href: '/#skills', label: 'Skills' },
   { href: "/publications/", label: "Publications" },
 ];
 ---
@@ -10,8 +11,9 @@ const links = [
     <a class="brand" href="/">Giselle Yinjie Yao</a>
     <div class="links">
       {links.map(({ href, label }) => (
-        <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+        <a href={href} aria-current={Astro.url.pathname === href || (href === '/research/' && Astro.url.pathname.startsWith(href)) ? 'page' : undefined}>{label}</a>
       ))}
+      <a href="/Giselle-Yao-Resume.pdf">Résumé</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>

@@ -9,7 +9,11 @@ const research = defineCollection({
     status: z.string(),
     title: z.string(),
     question: z.string(),
-    summary: z.string(),
+    role: z.string(),
+    areas: z.array(z.enum(['Learning Science', 'UX Research', 'Data Analytics'])),
+    method: z.string(),
+    demo: z.array(z.object({ label: z.string(), visual: z.string(), caption: z.string() })).length(2),
+    source: z.url().optional(),
   }),
 });
 

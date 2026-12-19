@@ -1,29 +1,39 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
-
-interface Props {
-  project: CollectionEntry<'research'>;
-}
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'research'> }
 const { project } = Astro.props;
-const { status, title, question, summary } = project.data;
-const { Content } = await render(project);
+const { areas, status, title, question, method, demo } = project.data;
 ---
-<article>
-  <svg class="motif" width="84" height="48" viewBox="0 0 84 48" aria-hidden="true">
-    <circle cx="56" cy="22" r="20" fill={project.id === "curiosity" ? "#f8dc93" : "#ffc4a2"} />
-    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-      {project.id === "curiosity" ? (
-        <path d="M5 25Q30-7 56 25Q30 57 5 25ZM22 25a8 8 0 1 0 16 0a8 8 0 1 0-16 0M62 12l5-6M66 21h10"/>
-      ) : (
-        <path d="M4 24h5m5-8v16m6-24v32m6-24v16m6-11v6M48 17v3m14-3v3M47 27q8 10 16 0"/>
-      )}
-    </g>
-  </svg>
+<article data-areas={areas.join('|')}>
+  <div class="preview" aria-hidden="true">
+    {project.id === 'practice' ? demo[1].visual.split('').map(letter => <i class={letter}></i>) :
+      project.id === 'attention' ? <b>←　→　←</b> :
+      project.id === 'chopsticks' ? <svg width="160" height="90" viewBox="0 0 160 90"><circle cx="45" cy="60" r="19" fill="#ef996e"/><path d="M36 39L140 10M59 78L152 41" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg> :
+      project.id === 'expressions' ? <svg width="150" height="72" viewBox="0 0 150 72"><circle cx="108" cy="36" r="33" fill="#fab78c"/><path d="M8 36h9m9-16v32m10-42v52m10-39v26m10-16v6M96 25v5m23-5v5M95 43q13 16 26 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg> :
+      [16,35,54,22,40,13,24,48,30,16,36,19].map((height,i) => <i class={i%3===0 ? 'A':'B'} style={`height:${height}px;width:9px`}></i>)}
+  </div>
   <p class="status">{status}</p>
-  <h2>{title}</h2>
+  <h2><a href={`/research/${project.id}/`}>{title}</a></h2>
   <p class="question">{question}</p>
-  <details open>
-    <summary>{summary}</summary>
-    <Content />
-  </details>
+  <div class="method">{method} <span aria-hidden="true">↗</span></div>
 </article>
+<style>
+  article { position: relative; display: flex; flex-direction: column; height: 100%; }
+  a { color: inherit; text-decoration: none; }
+  a::after { content: ''; position: absolute; inset: 0; }
+  .method { margin-top: auto; color: var(--accent); font-weight: 600; display: flex; justify-content: space-between; }
+  .preview { display: flex; align-items: center; justify-content: center; height: 7rem; gap: 2%; margin-bottom: 1.35rem; background: #e6f2ea; color: var(--accent); border-radius: .5rem; }
+  article:nth-child(3n+2) .preview { background: #fff3d6; }
+  article:nth-child(3n) .preview { background: #ffebe0; }
+  b { font-size: clamp(1.6rem,4vw,3rem); }
+  i { width: 9%; max-width: 36px; aspect-ratio: 1; border-radius: 50px; }
+  .A { background: #ee936b; }
+  .B { background: #367865; }
+  .C { background: #efc45d; }
+  .D { background: #85b8a8; }
+  @media (prefers-reduced-motion:no-preference) {
+    .preview > * { transition: transform .3s; }
+    article:hover .preview > * { transform: scale(1.12); }
+    article:hover i:nth-child(odd) { transform: translateY(-6px); }
+  }
+</style>

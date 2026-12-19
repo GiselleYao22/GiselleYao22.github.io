@@ -1,19 +1,86 @@
 ---
-import Conversation from "../components/Conversation.astro";
+import Discovery from '../components/Discovery.astro';
 import Layout from '../layouts/Layout.astro';
+
+const skills = [
+  {
+    id: 'learning',
+    title: 'Learning & cognition',
+    text: 'Does it help to mix different types of practice? I studied how the order of examples affects the way people learn new categories.',
+    tools: 'Experimental design · E-Prime · OpenSesame',
+    href: '/research/practice/',
+    link: 'Explore practice order',
+  },
+  {
+    id: 'behavior',
+    title: 'Human behavior & interaction',
+    text: 'For my master’s thesis, I studied how children learn to use chopsticks. My work also explored how caregivers guide children as they practice.',
+    tools: 'EyeLink · Datavyu · ELAN · REDCap',
+    href: '/research/chopsticks/',
+    link: 'Explore tool use',
+  },
+  {
+    id: 'data',
+    title: 'Data analysis',
+    text: 'I use play transcripts to measure how much caregivers talk and how varied their vocabulary is. I also taught statistics labs for three semesters at Tulane.',
+    tools: 'R · Python · MATLAB · SPSS',
+    href: '/research/curiosity/',
+    link: 'Explore transcript analysis',
+  },
+];
 ---
-<Layout title="Home" description="Giselle Yinjie Yao studies how everyday interactions help infants learn and how infants shape those interactions.">
+<Layout title="Behavioral Research & Data Analysis" description="Giselle Yinjie Yao studies learning and human behavior through experiments, observation, and data analysis. Explore her projects and technical skills.">
   <section class="hero" aria-labelledby="name">
     <div class="copy">
-      <p class="affiliation">Cognitive Psychology PhD student · University at Buffalo</p>
-      <h1 id="name">Giselle Yinjie Yao</h1>
-      <p class="intro">I study how everyday interactions help infants learn and how infants, in turn, shape those interactions.</p>
+      <p class="role">Behavioral researcher &amp; data analyst</p>
+      <h1 id="name">Hi, I’m <em>Giselle.</em></h1>
+      <p class="intro">I study how people learn, what catches their attention, and how they interact with the world.</p>
+      <p class="bio">I combine experiments, observation, and data analysis to understand behavior. I’m pursuing a PhD in cognitive psychology at the University at Buffalo.</p>
       <div class="actions">
-        <!-- Replace this note with <a href="cv.pdf" download>Download CV</a> after adding the public CV. -->
-        <span class="cv-note">CV coming soon</span>
-        <a class="button" href="/research/">View research</a>
+        <a class="button" href="/research/">Explore my work</a>
+        <a href="/Giselle-Yao-Resume.pdf" download>Download résumé (PDF)</a>
       </div>
     </div>
-    <Conversation />
+    <Discovery />
+  </section>
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">What I bring</h2>
+    <div class="areas">
+      {skills.map(({id,title,text,tools,href,link}) => (
+        <section {id} tabindex="-1">
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <p class="tools">{tools}</p>
+          <a {href}>{link} <span aria-hidden="true">↗</span></a>
+        </section>
+      ))}
+    </div>
   </section>
 </Layout>
+<style>
+  .hero { padding-block: clamp(3rem, 6vw, 6rem); }
+  .role { color: var(--accent); text-transform: uppercase; font-size: .78rem; font-weight: 700; letter-spacing: .12em; margin: 0; }
+  h1 em { color: var(--accent); }
+  .intro { margin: 1rem 0; line-height: 1.48; }
+  .bio { max-width: 33rem; color: var(--muted); margin: 0 0 1.75rem; }
+  #skills { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(2.25rem, 4vw, 3.4rem); letter-spacing: -.04em; margin: 0 0 2rem; }
+  .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .areas section { --tone: #ffc5a7; display: flex; flex-direction: column; scroll-margin: 2rem; }
+  #behavior { --tone: #f7d57b; }
+  #data { --tone: #91c8ae; }
+  h3 { margin: 0; font-size: 1.65rem; letter-spacing: -.025em; }
+  h3::before { content: ''; display: block; background: var(--tone); width: 3rem; height: .45rem; border-radius: 1rem; margin-bottom: 1rem; }
+  :target h3::before { width: 100%; }
+  .areas p { color: var(--muted); }
+  .areas .tools { font-weight: 600; color: var(--ink); margin-top: auto; font-size: .93rem; }
+  .areas a { align-self: start; }
+  @media (max-width: 50rem) {
+    .areas { grid-template-columns: 1fr; }
+    .hero { padding-block: 2rem 1rem; }
+    .role { letter-spacing: .07em; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    h3::before { transition: width .45s; }
+  }
+</style>

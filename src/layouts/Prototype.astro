@@ -1,0 +1,23 @@
+---
+import Layout from './Layout.astro';
+interface Props {title:string; description:string}
+const {title,description}=Astro.props;
+---
+<Layout {title} {description}>
+  <section class="lab">
+    <a href="/research/">← All projects</a>
+    <p class="status">Interactive prototype</p>
+    <h1>{title}</h1>
+    <p class="intro">{description}</p>
+    <slot />
+    <noscript>Enable JavaScript to use this interactive example.</noscript>
+  </section>
+</Layout>
+<style>
+  .lab { width: min(100%, 50rem); margin: 3rem auto; }
+  .status { margin-top: 2rem; }
+  h1 { font-size: clamp(2.6rem,6vw,4.6rem); }
+  .lab :global(.panel) { padding: clamp(1rem,4vw,2rem); border: 1px solid var(--line); background: white; border-radius: 1rem; }
+  .lab :global(h2) { font-size: 1.8rem; margin-bottom: .5rem; }
+  .lab :global(select) { color: var(--accent); background: var(--paper); font: inherit; padding: .5rem; border-radius: .5rem; margin: .25rem; }
+</style>

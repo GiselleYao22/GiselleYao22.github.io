@@ -1,0 +1,53 @@
+---
+import Prototype from '../../layouts/Prototype.astro';
+---
+<Prototype title="Where do learners leave?" description="A course team wants more learners to finish their first lesson. Compare mobile and desktop visits to decide where to investigate first.">
+  <div class="panel">
+    <p class="status">Simulated data · One cohort of 1,000 learners</p>
+    <div class="controls" role="group" aria-label="Device">
+      {['All devices','Mobile','Desktop'].map((name,i)=><button aria-pressed={i===0}>{name}</button>)}
+    </div>
+    <div aria-live="polite">
+      <h2 id="rate"></h2>
+      <div id="funnel"></div>
+      <p id="insight"></p>
+    </div>
+  </div>
+  <h2>How to read the funnel</h2>
+  <p>Each bar shows the share of enrolled learners on the selected devices who reached that step. The largest loss counts people who left between two consecutive steps. Each learner belongs to one device group.</p>
+  <h2>What I’d investigate</h2>
+  <p>Mobile learners drop off most between opening the lesson and starting the exercise. I’d first verify that the start event is recorded reliably, then observe learners finding the exercise on a small screen. The counts alone can’t tell us why they leave.</p>
+  <p>To test a more visible start button, I’d randomize the layout and compare lesson completion among enrolled mobile learners, while checking that exercise accuracy stays stable.</p>
+</Prototype>
+<script>
+  const mobile = [600,510,300,240];
+  const desktop = [400,360,330,270];
+  const cohorts = [mobile.map((v,i)=>v+desktop[i]),mobile,desktop];
+  const labels = ['Enrolled','Opened lesson','Started exercise','Finished lesson'];
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.controls button');
+  const funnel = document.querySelector('#funnel')!;
+  function show(index:number) {
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    const values = cohorts[index];
+    const percent = (n:number)=>Number((100*n/values[0]).toFixed(1))+'%';
+    document.querySelector('#rate')!.textContent = percent(values[3])+' completed the lesson';
+    funnel.replaceChildren();
+    values.forEach((value,i)=>{
+      const bar = document.createElement('div');
+      bar.style.width = percent(value);
+      funnel.append(`${labels[i]} · ${value} (${percent(value)})`,bar);
+    });
+    const losses = values.slice(1).map((n,i)=>values[i]-n);
+    const peak = Math.max(...losses);
+    const i = losses.indexOf(peak);
+    document.querySelector('#insight')!.textContent = `Largest loss: ${peak} learners between “${labels[i]}” and “${labels[i+1]}”.`;
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>show(i));
+  show(0);
+</script>
+<style>
+  .controls { margin: 1rem 0; }
+  #funnel :global(div) { height: 1.1rem; background: #38846d; border-radius: .25rem; margin: .3rem 0 1rem; }
+  #funnel :global(div:last-child) { background: #dd885a; }
+  #insight { padding: 1rem; background: #fff3d6; border-radius: .5rem; }
+</style>

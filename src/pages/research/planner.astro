@@ -1,0 +1,45 @@
+---
+import Prototype from '../../layouts/Prototype.astro';
+---
+<Prototype title="Practice planner" description="Imagine teaching students to recognize bird species. How often will they compare different species if you change the order of the photos?">
+  <div class="panel">
+    <label>Species <select id="species"><option>2</option><option selected>3</option><option>4</option></select></label>
+    <label>Photos per species <select id="photos">{[2,3,4,5,6].map(n => <option selected={n===3}>{n}</option>)}</select></label>
+    <div id="plans" aria-live="polite"></div>
+  </div>
+  <h2>Which sequence would you choose?</h2>
+  <p>Group photos to highlight variation within a species. Alternate species to invite comparisons across categories. Each letter represents a species and each tile represents a different photo.</p>
+  <p>The switch count describes the lesson, not a predicted improvement in learning. I’d evaluate both sequences with previously unseen photos and ask students what features they used.</p>
+  <a href="/research/practice/">Read the category learning study →</a>
+</Prototype>
+<script>
+  const species = document.querySelector<HTMLSelectElement>('#species')!;
+  const photos = document.querySelector<HTMLSelectElement>('#photos')!;
+  const plans = document.querySelector('#plans')!;
+  function update() {
+    const n = Number(species.value), repeats = Number(photos.value);
+    plans.replaceChildren();
+    for (const mixed of [false,true]) {
+      const sequence = Array.from({length:n*repeats},(_,i)=>mixed ? i%n : Math.floor(i/repeats));
+      const switches = sequence.filter((v,i)=>i>0 && v!==sequence[i-1]).length;
+      const heading = document.createElement('h2');
+      heading.textContent = mixed ? 'Mixed practice' : 'Grouped practice';
+      const tiles = document.createElement('div');
+      tiles.className = 'tiles';
+      for (const id of sequence) {
+        const tile = document.createElement('span');
+        tile.textContent = 'ABCD'[id];
+        tile.style.backgroundColor = ['#ffc5a7','#91c8ae','#f7d57b','#cfc8ef'][id];
+        tiles.append(tile);
+      }
+      plans.append(heading,tiles,`${switches} topic ${switches===1?'switch':'switches'} across ${sequence.length} photos`);
+    }
+  }
+  species.onchange = photos.onchange = update;
+  update();
+</script>
+<style>
+  label { display: inline-block; margin-right: 1rem; }
+  #plans :global(.tiles) { display: flex; gap: .3rem; flex-wrap: wrap; margin: 1rem 0; }
+  #plans :global(span) { padding: .5rem .7rem; border-radius: .4rem; font-weight: bold; }
+</style>

@@ -1,0 +1,74 @@
+<svg class="discovery" viewBox="0 0 520 420" role="group" aria-label="Explore my skills">
+  <defs>
+    <path id="orbit" d="M260 100C510 56 529 350 385 305S44 453 119 292S49 61 260 100Z"/>
+    <path id="sparkle" d="M0-19Q1-1 16 0Q1 2 0 19Q-2 1-16 0Q-2-2 0-19"/>
+  </defs>
+  <path fill="#deeee4" d="M75 224C95 119 229 45 364 84S508 295 370 355S32 394 75 224"/>
+  <use href="#orbit" stroke="#508573" stroke-width="2" stroke-dasharray="4 7" fill="none"/>
+  <g class="accents">
+    <use href="#sparkle" x="53" y="188" fill="#dea22e"/>
+    <use href="#sparkle" x="440" y="91" fill="#e7875d"/>
+    <use href="#sparkle" x="253" y="353" fill="#307760"/>
+    <circle cx="144" cy="42" r="6" fill="#438068"/>
+    <circle cx="498" cy="254" r="7" fill="#dd895d"/>
+  </g>
+  <g fill="#225b50">
+    {[0,1,2].map(i => <circle class="particle" r="6" style={`animation-delay:${i * .22}s`}/>)}
+  </g>
+  <g stroke="#183e37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <a href="#learning" aria-label="Learning and cognition">
+      <circle cx="259" cy="116" r="100" fill="#ffc5a7" stroke="none"/>
+      <g fill="#ed906c">
+        <path d="M259 66C257 39 220 40 215 65Q189 65 190 94Q166 117 190 141Q185 168 213 170C224 200 259 184 259 162Z"/>
+        <path d="M259 66C261 39 298 40 303 65Q329 65 328 94Q352 117 328 141Q333 168 305 170C294 200 259 184 259 162Z"/>
+      </g>
+      <path fill="none" d="M215 65q-2 19 17 22M190 94q23-4 24 18M190 141q12-15 30-5M213 170q-1-19 19-20M259 105q-25 0-23 19M303 65q2 19-17 22M328 94q-23-4-24 18M328 141q-12-15-30-5M305 170q1-19-19-20M259 105q25 0 23 19"/>
+    </a>
+    <a href="#behavior" aria-label="Human behavior and interaction">
+      <circle cx="119" cy="287" r="95" fill="#f7d57b" stroke="none"/>
+      <path fill="#fffaf0" d="M41 289Q117 199 197 289Q119 375 41 289Z"/>
+      <circle cx="119" cy="288" r="37" fill="#60a48b"/>
+      <g class="pupil" stroke="none"><circle cx="119" cy="288" r="20" fill="#193f39"/><circle cx="126" cy="280" r="6" fill="white"/></g>
+      <path d="M119 229v-15m-34 22-7-13m75 13 7-13"/>
+    </a>
+    <a href="#data" aria-label="Data analysis">
+      <circle cx="392" cy="287" r="95" fill="#91c8ae" stroke="none"/>
+      <path d="M336 229v110h116" fill="none"/>
+      <path d="M351 319l94-83" stroke="#fff9e8" stroke-dasharray="6 9"/>
+      {[[355,301],[372,315],[377,278],[394,290],[391,262],[413,249],[421,273],[437,229],[449,253]].map(([cx,cy],i) =>
+        <circle {cx} {cy} r="7" stroke-width="3" fill={i%3 ? '#225b50' : '#ffcf75'}/>)}
+    </a>
+  </g>
+</svg>
+<style>
+  svg { width: 100%; max-width: 32rem; justify-self: center; }
+  a { transform-box: fill-box; transform-origin: center; }
+  a:is(:hover,:focus-visible) > circle:first-child { stroke: #225b50; stroke-width: 3; }
+  .particle { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .particle { display: block; offset-path: url(#orbit); animation: travel 4.5s linear 1 both; }
+    @keyframes travel { from { offset-distance: 0%; opacity: 0; } 5%,95% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+    a, .pupil, .accents { transition: transform .28s ease-out; }
+    a:is(:hover,:focus-visible) { transform: scale(1.055); }
+    .pupil { transform: translate(var(--x,0px),var(--y,0px)); }
+    .accents { transform: translate(var(--x,0px),var(--y,0px)); }
+  }
+  @media (max-width: 50rem) { svg { max-width: 21rem; } }
+</style>
+<script>
+  const scene = document.querySelector<SVGSVGElement>('.discovery');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  scene?.addEventListener('pointermove', event => {
+    if (!motion.matches || event.pointerType !== 'mouse') return;
+    const rect = scene.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width * 520 - 119;
+    const y = (event.clientY - rect.top) / rect.height * 420 - 288;
+    const scale = 11 / Math.max(65, Math.hypot(x,y));
+    scene.style.setProperty('--x', x * scale + 'px');
+    scene.style.setProperty('--y', y * scale + 'px');
+  });
+  scene?.addEventListener('pointerleave', () => {
+    scene.style.removeProperty('--x');
+    scene.style.removeProperty('--y');
+  });
+</script>
